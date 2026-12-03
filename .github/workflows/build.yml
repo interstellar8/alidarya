@@ -7,10 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract ZIP
+      - name: Extract ZIP and Fix
         run: |
           for f in *.zip; do unzip -o "$f" -x ".github/*"; done
           sed -i 's/ViewGroup.LayoutParams/LinearLayout.LayoutParams/g' app/src/main/java/com/custom/oneuidualbar/noroot/MainActivity.kt
+          # پاکسازی کامل خطاهای احتمالی در Prefs.kt
+          sed -i '/get() = sp.edit().putInt/d' app/src/main/java/com/custom/oneuidualbar/noroot/Prefs.kt || true
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -24,3 +26,4 @@ jobs:
         with:
           name: OneUI9-DualStatusBar-Ultra-v4-APK
           path: app/build/outputs/apk/debug/*.apk
+
