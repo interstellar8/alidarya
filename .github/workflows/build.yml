@@ -1,4 +1,4 @@
-name: Build APK from ZIP v5
+name: Build APK from ZIP v6
 
 on: [push, workflow_dispatch]
 
@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract v5 ZIP
+      - name: Extract v6 ZIP
         run: |
           rm -rf app build.gradle.kts settings.gradle.kts gradle.properties
-          unzip -o OneUI9-DualStatusBar-Ultra-v5-Complete.zip -x ".github/*"
+          unzip -o OneUI9-DualStatusBar-Ultra-v6.zip -x ".github/*"
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -22,5 +22,5 @@ jobs:
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: OneUI9-DualStatusBar-Ultra-v5-Complete-APK
+          name: OneUI9-DualStatusBar-Ultra-v6-APK
           path: app/build/outputs/apk/debug/*.apk
