@@ -11,6 +11,7 @@ jobs:
         run: |
           for f in *.zip; do unzip -o "$f" -x ".github/*"; done
           sed -i 's/ViewGroup.LayoutParams/LinearLayout.LayoutParams/g' app/src/main/java/com/custom/oneuidualbar/noroot/MainActivity.kt
+          nl -ba app/src/main/java/com/custom/oneuidualbar/noroot/Prefs.kt | sed -n '380,398p'
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
