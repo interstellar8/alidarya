@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract ZIP
+      - name: Extract Fixed ZIP
         run: |
-          for f in *.zip; do unzip -o "$f" -x ".github/*"; done
-          sed -i 's/ViewGroup.LayoutParams/LinearLayout.LayoutParams/g' app/src/main/java/com/custom/oneuidualbar/noroot/MainActivity.kt
+          rm -rf app build.gradle.kts settings.gradle.kts gradle.properties
+          unzip -o OneUI9-DualStatusBar-Ultra-v4-Fixed.zip -x ".github/*"
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -19,10 +19,8 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: OneUI9-DualStatusBar-Ultra-v4-APK
           path: app/build/outputs/apk/debug/*.apk
-
-
