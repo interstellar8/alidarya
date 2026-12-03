@@ -1,4 +1,4 @@
-name: Build APK from ZIP v4
+name: Build APK from ZIP v5
 
 on: [push, workflow_dispatch]
 
@@ -7,11 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract Fixed ZIP
+      - name: Extract v5 ZIP
         run: |
           rm -rf app build.gradle.kts settings.gradle.kts gradle.properties
-          unzip -o OneUI9-DualStatusBar-Ultra-v4-Fixed.zip -x ".github/*"
-          sed -i 's/flagRetrieveWindowContent/flagRetrieveInteractiveWindows/g' app/src/main/res/xml/accessibility_service_config.xml
+          unzip -o OneUI9-DualStatusBar-Ultra-v5-Complete.zip -x ".github/*"
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -23,5 +22,5 @@ jobs:
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: OneUI9-DualStatusBar-Ultra-v4-APK
+          name: OneUI9-DualStatusBar-Ultra-v5-Complete-APK
           path: app/build/outputs/apk/debug/*.apk
