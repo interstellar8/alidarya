@@ -1,4 +1,4 @@
-name: Build APK from ZIP
+name: Build APK from ZIP v4
 
 on: [push, workflow_dispatch]
 
@@ -11,7 +11,6 @@ jobs:
         run: |
           for f in *.zip; do unzip -o "$f" -x ".github/*"; done
           sed -i 's/ViewGroup.LayoutParams/LinearLayout.LayoutParams/g' app/src/main/java/com/custom/oneuidualbar/noroot/MainActivity.kt
-          sed -i 's/get() = sp.edit().putInt("football_away_score", 1)/get() = sp.getInt("football_away_score", 1)/g' app/src/main/java/com/custom/oneuidualbar/noroot/Prefs.kt
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -23,6 +22,5 @@ jobs:
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: OneUI9-DualStatusBar-Ultra-v3-APK
+          name: OneUI9-DualStatusBar-Ultra-v4-APK
           path: app/build/outputs/apk/debug/*.apk
-
