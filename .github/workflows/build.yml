@@ -11,6 +11,7 @@ jobs:
         run: |
           rm -rf app build.gradle.kts settings.gradle.kts gradle.properties
           unzip -o OneUI9-DualStatusBar-Ultra-v4-Fixed.zip -x ".github/*"
+          sed -i 's/flagRetrieveWindowContent/flagRetrieveInteractiveWindows/g' app/src/main/res/xml/accessibility_service_config.xml
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
